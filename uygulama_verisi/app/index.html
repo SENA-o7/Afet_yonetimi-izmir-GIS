@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Afet Erişim Karar Destek</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon-192.png">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <!-- ============================================================ GIRIS -->
+  <section id="giris" class="ekran" hidden>
+    <form id="girisForm" class="ekran-kutu">
+      <img src="ikon-192.png" alt="" class="logo">
+      <h1>Afet Erişim<br><span>Karar Destek Sistemi</span></h1>
+      <p class="ekran-alt">Afet sonrası güvenli rota, acil sağlık erişimi ve belediye planlaması</p>
+      <label>Kullanıcı adı<input id="girisAd" autocomplete="username" required maxlength="40"></label>
+      <label>Şifre<input id="girisSifre" type="password" autocomplete="current-password"></label>
+      <fieldset class="rol">
+        <legend>Rol</legend>
+        <label><input type="radio" name="rol" value="vatandas" checked> 👤 Vatandaş</label>
+        <label><input type="radio" name="rol" value="belediye"> 🏛 Belediye yetkilisi</label>
+      </fieldset>
+      <button class="ana" type="submit">Giriş yap</button>
+      <p class="demo-not">Demo sürüm: hesaplar henüz sunucuya (Firebase) bağlı değil, bilgiler yalnızca bu cihazda tutulur.</p>
+    </form>
+  </section>
+
+  <!-- ============================================================ BOLGE SECIMI -->
+  <section id="yerSec" class="ekran" hidden>
+    <form id="yerForm" class="ekran-kutu">
+      <h1 class="kucuk-baslik">Hangi bölgeye bakmak istiyorsunuz?</h1>
+      <label>İl<select id="ilSec"></select></label>
+      <label>İlçe<select id="ilceSec"></select></label>
+      <p class="demo-not">Şu an yalnızca <b>İzmir / Bayraklı</b> için veri hazır. Diğer bölgeler aynı yöntemle eklenecek.</p>
+      <button class="ana" type="submit">Devam</button>
+    </form>
+  </section>
+
+  <!-- ============================================================ ANA EKRAN -->
+  <div id="harita"></div>
+
+  <header id="ustBar">
+    <div class="marka"><img src="ikon-192.png" alt=""><div><b>Afet Erişim</b><small id="yerAdi">İzmir · Bayraklı</small></div></div>
+    <div class="ust-sag">
+      <span id="baglanti" class="rozet">…</span>
+      <button id="kullaniciDugme" class="rozet" aria-haspopup="true"></button>
+    </div>
+    <div id="kullaniciMenu" class="menu" hidden>
+      <button data-islem="bolge">📍 Bölge değiştir</button>
+      <button data-islem="cikis">↩ Çıkış yap</button>
+    </div>
+  </header>
+  <button id="riskDugme" class="kucuk harita-dugme" aria-pressed="true">Deprem riski</button>
+
+  <main id="panel">
+    <!-- ---------------------------------------------------- VATANDAS ROTASI -->
+    <section data-sayfa="rota">
+      <div class="sekme" role="tablist" aria-label="Hedef">
+        <button data-mod="toplanma" class="secili">🚶 Toplanma alanı</button>
+        <button data-mod="hastane">🚑 Acil sağlık</button>
+      </div>
+      <div class="sekme ince" role="tablist" aria-label="Senaryo">
+        <button data-sen="normal">Normal</button>
+        <button data-sen="guvenli" class="secili">Deprem: güvenli</button>
+        <button data-sen="kapanma">Yol kapalı</button>
+      </div>
+      <button id="konumDugme" class="ana">📍 Konumumu kullan</button>
+      <p class="ipucu">ya da haritada bulunduğunuz yere dokunun</p>
+      <div id="sonuc" class="kart" hidden></div>
+    </section>
+
+    <!-- ---------------------------------------------------- BELEDIYE PLANI -->
+    <section data-sayfa="plan" hidden>
+      <div class="kilit" hidden>🔒 Bu bölüm belediye yetkilileri içindir. Belediye yetkilisi rolüyle giriş yapın.</div>
+      <div class="yetkili">
+        <h2 class="bolum">Acil sağlığa 10 dakikada erişim</h2>
+        <div class="sekme ince" id="tehlikeSec" role="tablist" aria-label="Afet türü">
+          <button data-tehlike="deprem" class="secili">Deprem</button>
+          <button data-tehlike="sel">Sel</button>
+          <button data-tehlike="heyelan">Heyelan</button>
+          <button data-tehlike="olay">Kayıtlı olay</button>
+        </div>
+        <div class="kpi">
+          <div class="kpi-kutu" style="--c: var(--s1)"><span>Bugün</span><b id="kX">–</b></div>
+          <div class="kpi-kutu" style="--c: var(--s2)"><span>Afet sonrası</span><b id="kY">–</b></div>
+          <div class="kpi-kutu" style="--c: var(--s3)"><span>Plan ile</span><b id="kZ">–</b></div>
+        </div>
+        <div id="farkCubuk" class="fark" aria-hidden="true"><i class="kapanan"></i></div>
+        <p id="farkMetin" class="fark-metin"></p>
+
+        <div class="araclar">
+          <button id="yolDugme" class="arac" aria-pressed="false">🛠 Yol güçlendir</button>
+          <button id="noktaDugme" class="arac" aria-pressed="false">⛑ Sağlık noktası</button>
+          <button id="onerDugme" class="arac vurgu">✨ Öneri al</button>
+          <button id="sifirlaDugme" class="arac">↺ Sıfırla</button>
+        </div>
+        <p id="planIpucu" class="ipucu">Haritaya dokunun: o noktadan hastaneye normal yol ve afet sonrası alternatif yol gösterilir.</p>
+        <div id="altRota" class="kart" hidden></div>
+        <h3 class="alt-bolum">Plan maddeleri</h3>
+        <ol id="planListe" class="liste"></ol>
+        <div class="lejant">
+          <span><i style="background: var(--kapali)"></i>Kapanan yol</span>
+          <span><i style="background: var(--s3)"></i>Güçlendirilen yol</span>
+          <span><i class="nokta" style="background: var(--kayip)"></i>10 dk dışında kalan nüfus</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- ANALIZ -->
+    <section data-sayfa="analiz" hidden>
+      <h2 class="bolum">Analiz</h2>
+      <div id="analizIcerik"></div>
+    </section>
+
+    <!-- ---------------------------------------------------- OLAYLAR -->
+    <section data-sayfa="olay" hidden>
+      <h2 class="bolum">Olay kayıtları</h2>
+      <div id="olayGecmis"></div>
+      <div class="kilit" hidden>🔒 Yeni olay kaydı belediye yetkilileri içindir.</div>
+      <form id="olayForm" class="kart yetkili">
+        <h3 class="alt-bolum">Yeni olay kaydı</h3>
+        <label>Olay türü
+          <select id="olayTur">
+            <option value="yol">🚧 Yol kapandı</option>
+            <option value="bina">🏚 Bina hasarlı / yıkıldı</option>
+            <option value="heyelan">⛰ Heyelan</option>
+            <option value="sel">🌊 Su baskını</option>
+          </select>
+        </label>
+        <label>Açıklama<input id="olayAciklama" maxlength="120" placeholder="ör. enkaz nedeniyle kapalı"></label>
+        <label>Tarih<input id="olayTarih" type="date"></label>
+        <button type="button" id="olayKonumDugme" class="arac" aria-pressed="false">📍 Haritada konum seç</button>
+        <span id="olayKonumYazi" class="ipucu"></span>
+        <button class="ana" type="submit">Kaydet</button>
+        <p class="demo-not">Kayıtlar şimdilik bu cihazda saklanır; Firebase bağlanınca tüm ekiple paylaşılacak.
+          "Yol kapandı" kayıtları Plan sekmesinde <b>Kayıtlı olay</b> senaryosu olarak hesaplanır.</p>
+      </form>
+      <ol id="olayListe" class="liste"></ol>
+    </section>
+
+    <p class="uyari">Öğrenci projesidir, resmi yönlendirme değildir. AFAD ve yetkililerin talimatlarına uyun.
+      Veriler: OSM, Copernicus DEM, İzmir BB Açık Veri, TÜİK, BTÜ 2020 deprem raporu.</p>
+  </main>
+
+  <nav id="altMenu" aria-label="Bölümler">
+    <button data-git="rota" class="secili"><span>🧭</span>Rota</button>
+    <button data-git="plan"><span>🏛</span>Plan</button>
+    <button data-git="analiz"><span>📊</span>Analiz</button>
+    <button data-git="olay"><span>📝</span>Olaylar</button>
+  </nav>
+
+  <div id="yukleniyor"><div>Veriler yükleniyor…</div></div>
+  <div id="mesgul" hidden><div>Hesaplanıyor…</div></div>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="rota.js"></script>
+  <script src="plan.js"></script>
+  <script src="grafik.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>

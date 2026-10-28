@@ -1,0 +1,36 @@
+AFET ERISIM KARAR DESTEK - UYGULAMA TANITIMI
+Android emulatorunde (Pixel 7, Android 16) kaydedildi. Sunumda ve raporda kullanilabilir.
+
+=== BELEDIYE BASKANI VIDEOLARI (sirayla izle) ===
+belediye_baskani_1_plan_ve_oneriler.mp4        (~1,5 dk)
+  Giris (Belediye yetkilisi rolu) -> bolge secimi -> Plan sekmesi
+  Deprem: bugun %99,6 / afet sonrasi %95,6; kirmizi = kapanan yollar, mor = 10 dk disinda kalan nufus
+  En kalabalik etkilenen noktaya dokunma -> normal yol (gri kesikli) ve afet sonrasi alternatif yol (mor)
+  "Oneri al" x3 -> yol guclendirme + Yamanlar'a gecici saglik noktasi + yol guclendirme -> plan ile %97,6 (farkin %49'u)
+  Sel ve heyelan senaryolarina gecis
+
+belediye_baskani_2_mudahale_ve_olay_kaydi.mp4  (~1,5 dk)
+  Elle yol guclendirme (kirmizi yola dokun) ve elle gecici saglik noktasi
+  Olaylar sekmesi: 2020 depremi bina listesi; yeni "Yol kapandi" kaydi (Sakarya Cad.)
+  Plan -> "Kayitli olay" senaryosu
+
+belediye_baskani_3_olay_rota_ve_analiz.mp4     (~1,3 dk)
+  Ana yolda ikinci "Yol kapandi" kaydi -> Kayitli olay senaryosunda alternatif yol (+2,6 dk dolasma)
+  Analiz sekmesi bastan sona: bugun / afet sonrasi / plan ile (gelecek), erisim suresi dagilimi,
+  en cok etkilenen mahalleler, 2020 depremi ve zemin etkisi (106 gal / 39 gal), yesil alan erisimi
+
+=== BELEDIYE EKRAN FOTOGRAFLARI ===
+b01_plan_ozet                  plan uygulanmis deprem ekrani
+b02_plan_listesi               plan maddeleri ve kazandirdiklari kisi sayisi
+b03_kayitli_olay_alternatif_yol ana yol kapaninca alternatif yol (mor) ve normal yol (gri kesikli)
+b04_alternatif_yol_karti       ayni rotanin sure karti
+b05_sel_senaryosu / b06_heyelan_senaryosu
+b07_analiz / b08_olaylar
+
+=== VATANDAS EKRAN FOTOGRAFLARI ===
+v01 giris (Vatandas rolu)       v02 bolge secimi (sadece Izmir/Bayrakli aktif)
+v03 ana ekran (risk katmani)    v04-06 Cay'dan toplanma alanina: normal / guvenli / yol kapali (15 dk, 924 m)
+v07 guvenli rota ile en kisa rota (ayni sure, daha dusuk risk)
+v08-09 acil saglik: normal / yol kapali     v10 GPS ile konum (2 dk daha uzun ama daha guvenli)
+v11 Plan sekmesi vatandasa kilitli          v12-16 Analiz sekmesi (tum grafikler)
+v17-19 Olaylar: 2020 depremi binalari ve detay penceresi     v20 kullanici menusu (bolge degistir / cikis)

@@ -1,0 +1,29 @@
+# --- Büyük ham veri: betiklerdeki bağlantılardan yeniden indirilebilir (bkz. kodlar\01, 02) ---
+ham_veri/nufus/*.tif
+ham_veri/dem/*.tif
+ham_veri/osm/*.osm
+
+# --- QGIS geçici dosyaları (QGIS açıkken oluşur) ---
+*.gpkg-wal
+*.gpkg-shm
+*.qgz~
+*.qgs~
+*.aux.xml
+__pycache__/
+
+# --- Android Studio: derleme çıktıları ve bilgisayara özel ayarlar ---
+android_uygulama/.gradle/
+android_uygulama/.idea/
+android_uygulama/.kotlin/
+android_uygulama/build/
+android_uygulama/app/build/
+android_uygulama/local.properties
+android_uygulama/captures/
+*.iml
+*.apk
+*.aab
+
+# --- Sistem dosyaları ---
+Thumbs.db
+desktop.ini
+.DS_Store

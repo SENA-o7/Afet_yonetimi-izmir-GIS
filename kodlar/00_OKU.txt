@@ -1,0 +1,28 @@
+BAYRAKLI AFET ERISIM PROJESI - KOD KLASORU
+
+Betikler numara sirasiyla calisir. Her biri bir onceki adimin ciktisini kullanir.
+
+01_dem_egim.bat                  DEM indir, UTM 35N'e cevir, kirp; egim ve golgeli rolyef; WorldPop nufus rasteri
+02_osm_mahalle_akarsu_bina.py    OSM'den indirilen mahalle, akarsu ve bina verisini GeoPackage'a cevir
+03_mahalle_nufus_eslestir.py     Mahallelere ilce bilgisi ve 2024 nufusu ekle (isim normalize edilerek eslestirme)
+04_hastane_acil_duzelt.py        Hastanelerin 'acil' alanini elle dogrulanmis listeye gore duzelt
+05_yaya_agi_egim_tobler.py       Yaya agini 25 m parcalara bol, DEM'den yonlu egim, Tobler yurume suresi
+06_grass_twi.py                  GRASS r.watershed ile TWI (su birikimi) ve akis birikimi
+07_tehlike_ve_risk.py            Zemin vekili, enkaz, dere yakinligi; agirlikli risk rasterlari; riski yollara aktar
+08_rota_ve_erisim.py             Graf + cok kaynakli Dijkstra: en kisa / en guvenli / yol kapanmasi rotalari,
+                                 hastane ve toplanma erisimi, dasimetrik nufus, izokronlar, duyarlilik
+                                 Ciktilar: islenmis\sonuclar\  (mahalle_ozet.csv Excel'de acilir)
+09_uygulama_verisi.py            Mobil uygulama icin cevrimdisi veri paketi (graf JSON, hedefler, risk PNG)
+                                 -> uygulama_verisi\app\data\
+10_qgis_katmanlar_ve_renkler.py  (QGIS icinde calisir) katmanlari ekle, grupla, renklendir
+11_baski_haritalari.py           5 baski haritasi (Print Layout) -> ciktilar\*.png / *.pdf
+                                 ve duzenlenebilir proje: bayrakli_haritalar.qgz
+
+MOBIL UYGULAMA: uygulama_verisi\baslat.bat ile acilir (http://localhost:8000).
+  Test/sunum baglantisi ornegi: http://localhost:8000/#konum=38.46843,27.17941&mod=toplanma&sen=kapanma
+
+Disaridan calisan betikler (01-07) QGIS'in kendi Python'u ile calisir:
+  "D:\D_SenaOz\Program File\QGIS 3.44.15\bin\o4w_env.bat" ortamini yukleyip "python dosya.py"
+10 numarali betik QGIS > Plugins > Python Console > Show Editor > Open Script ile calisir.
+
+Yapay zeka destegi: Bu betikler Claude (Anthropic) yardimiyla yazildi. Raporda belirtilmelidir.
